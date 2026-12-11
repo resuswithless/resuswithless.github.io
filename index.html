@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contribute to RWL</title>
+<meta name="claude:search" content="Open call page for Resus With Less (RWL), a family of three emergency medicine apps in development. Clinicians can offer teaching images, review clinical content, or send case ideas for the Instagram page, and get named credit. Navy, white and coral with dashed missing-piece boxes. Also known as a contributor call or volunteer sign-up page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one narrow column for phones, navy hero, paper body, dashed coral "missing piece" boxes as the recurring motif. */
+:root{
+  --navy:#0B1F3A; --navy-2:#14305A; --coral:#FF6B5B; --coral-ink:#C7321F;
+  --paper:#F4F7FB; --white:#FFFFFF; --ink:#0B1F3A; --muted:#44566E; --line:#C5D1E0;
+  --display:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif;
+  --body:'Public Sans','Segoe UI',system-ui,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55;-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0;text-wrap:balance;letter-spacing:-.01em}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+section{padding:48px 0}
+h2{font-size:clamp(1.6rem,6vw,2.1rem);font-weight:800;margin-bottom:12px}
+.lead{color:var(--muted);max-width:60ch;margin-bottom:24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:12px;border:2px solid var(--coral);background:var(--coral);color:var(--navy);font:600 1rem var(--body);text-decoration:none;cursor:pointer}
+.btn.ghost{background:transparent;color:inherit;border-color:currentColor}
+.btn:focus-visible,a:focus-visible,button:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.chip{display:inline-block;padding:3px 10px;border-radius:999px;font:600 .75rem var(--body);letter-spacing:.04em;text-transform:uppercase}
+.missing{border:2px dashed var(--coral);border-radius:16px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+
+<header style="background:var(--navy);color:var(--white)">
+<style>
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 0}
+.mark{font:800 1.1rem var(--display);letter-spacing:.02em;display:flex;align-items:center;gap:10px}
+.mark i{display:grid;place-items:center;width:30px;height:30px;border-radius:8px;background:var(--coral);color:var(--navy);font-style:normal;font-size:1rem}
+.open{background:rgba(255,107,91,.18);color:#FFB4AA}
+.hero{padding:28px 0 52px}
+.hero h1{font-size:clamp(2.3rem,10vw,3.6rem);font-weight:800;margin-bottom:16px}
+.hero h1 em{font-style:normal;color:var(--coral)}
+.hero p.sub{font-size:1.1rem;color:#C9D6EA;max-width:52ch;margin-bottom:24px}
+.pieces{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
+.pieces span{padding:9px 14px;border:2px dashed var(--coral);border-radius:12px;font-weight:600;font-size:.95rem}
+.hero .actions{display:flex;flex-wrap:wrap;gap:12px}
+</style>
+<div class="wrap">
+  <div class="top">
+    <div class="mark"><img src="data:image/png;base64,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" alt="" width="42" height="34" style="border-radius:8px">Resus With Less</div>
+    <span class="chip open">Open call</span>
+  </div>
+  <div class="hero">
+    <h1>Help us build <em>RWL</em>.</h1>
+    <p class="sub">Three apps for emergency teams, built in the open. We are looking for the pieces we cannot make alone: teaching images, clinical reviewers and case ideas. Everyone who helps is credited by name.</p>
+    <div class="pieces" aria-label="What we need">
+      <span>Your image</span><span>Your review</span><span>Your case</span><span>Your suggestion</span>
+    </div>
+    <div class="actions">
+      <a class="btn" href="#join">Join as a contributor</a>
+      <a class="btn ghost" href="#ways">See how you can help</a>
+    </div>
+  </div>
+</div>
+</header>
+
+<main>
+
+<section id="why" style="background:var(--white)">
+<style>
+.why-big{font:800 clamp(1.5rem,6vw,2.2rem)/1.15 var(--display);letter-spacing:-.01em;max-width:24ch;margin-bottom:16px;text-wrap:balance}
+.why-big em{font-style:normal;color:var(--coral-ink)}
+.goals{display:grid;gap:14px;margin:24px 0}
+.goal{padding:20px;background:var(--paper);border-radius:16px;border-left:6px solid var(--coral)}
+.goal h3{font-size:1.15rem;font-weight:800;margin-bottom:6px}
+.goal p{color:var(--muted)}
+.how-we{padding:20px;background:var(--navy);color:var(--white);border-radius:16px}
+.how-we h3{font-size:1.15rem;font-weight:800;margin-bottom:10px}
+.how-we ul{margin:0;padding:0;list-style:none}
+.how-we li{position:relative;padding-left:26px;margin-bottom:8px;color:#DCE5F3}
+.how-we li::before{content:"";position:absolute;left:0;top:.6em;width:12px;height:12px;border:2px dashed var(--coral);border-radius:3px}
+.how-we li b{color:var(--white)}
+.next{margin-top:20px;color:var(--muted)}
+@media(min-width:680px){.goals{grid-template-columns:1fr 1fr}}
+</style>
+<div class="wrap">
+  <h2>Why RWL exists</h2>
+  <p class="why-big">Resuscitation is won in the first minutes. Doing it well should not depend on <em>how big your hospital is</em>.</p>
+  <p class="lead">Resus With Less is a set of tools and teaching for emergency teams who need the right answer fast: at the bedside, on a busy shift, often with fewer people and fewer resources than the textbook assumes.</p>
+  <div class="goals">
+    <div class="goal"><h3>Trustworthy first</h3><p>Every rule has a source, an owner and a status. Nothing is called reviewed until a named clinician has signed it.</p></div>
+    <div class="goal"><h3>Fast at the bedside</h3><p>Made to be used on shift. The cardiac arrest workflow opens at once, with no form to fill in first.</p></div>
+    <div class="goal"><h3>Built for our setting</h3><p>Focused on emergency departments in India and other resource-limited settings, and tied to the guidelines those teams actually follow.</p></div>
+    <div class="goal"><h3>Learn while you work</h3><p>Practice with hidden labels, quizzes and a view of your own gaps, so every shift adds to your skills.</p></div>
+  </div>
+  <div class="how-we">
+    <h3>How we build</h3>
+    <ul>
+      <li><b>The same answer every time.</b> The apps look things up from reviewed content. They do not write answers from a chatbot.</li>
+      <li><b>Privacy by design.</b> No patient names or hospital numbers, and search text stays on the phone.</li>
+      <li><b>Built with residents, signed by seniors.</b> The people who use it shape it, and experienced clinicians check it.</li>
+    </ul>
+  </div>
+  <p class="next"><b>Where we are headed:</b> learning and reference tools first. Anything that touches live patient care waits for clinical review and the regulatory advice it needs.</p>
+</div>
+</section>
+
+<section id="apps">
+<style>
+.apps{display:grid;gap:14px}
+.app{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:20px}
+.app header{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+.app h3{font-size:1.3rem;font-weight:800}
+.app .tag{font:600 .95rem var(--body);color:var(--coral-ink);margin-bottom:6px}
+.app p{color:var(--muted)}
+.dev{background:#E8EEF7;color:var(--navy-2);white-space:nowrap}
+@media(min-width:680px){.apps{grid-template-columns:repeat(3,1fr)}}
+</style>
+<div class="wrap">
+  <h2>Three apps, one family</h2>
+  <p class="lead">All three are in development and share the same safety rule: nothing is shown as reviewed until a named clinician has signed it.</p>
+  <div class="apps">
+    <article class="app">
+      <header><h3>RWL Wingman</h3><span class="chip dev">In development</span></header>
+      <p class="tag">Your wingman on shift</p>
+      <p>A bedside guide for the ED: ABCDE, cardiac arrest, drugs, scores, POCUS and airway. Works offline.</p>
+    </article>
+    <article class="app">
+      <header><h3>RWL Continuum</h3><span class="chip dev">In development</span></header>
+      <p class="tag">Handover that keeps going</p>
+      <p>Picks up where Wingman stops: pending tasks, the patient timeline and the handover note.</p>
+    </article>
+    <article class="app">
+      <header><h3>RWL Cairn</h3><span class="chip dev">In development</span></header>
+      <p class="tag">Learn it, then log it</p>
+      <p>Resident learning: image practice, quizzes, a logbook and a view of your own gaps.</p>
+    </article>
+  </div>
+</div>
+</section>
+
+<section id="ways" style="background:var(--white)">
+<style>
+.ways{display:grid;gap:16px}
+.way{padding:22px;background:var(--paper)}
+.way .n{font:800 .85rem var(--display);color:var(--coral-ink);letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
+.way h3{font-size:1.4rem;font-weight:800;margin-bottom:8px}
+.way h4{font:600 .8rem var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:16px 0 6px}
+.way ul{margin:0;padding-left:20px}
+.way li{margin-bottom:4px}
+.way .btn{margin-top:18px}
+</style>
+<div class="wrap">
+  <h2>Four ways to help</h2>
+  <p class="lead">Pick one or all four. Each one has a clear job and a clear credit.</p>
+  <div class="ways">
+
+    <article class="way missing">
+      <p class="n">1 · Images</p>
+      <h3>Send teaching images</h3>
+      <p>Images feed the image section in Wingman (a reference viewer) and Cairn (practice with hidden labels).</p>
+      <h4>What we need</h4>
+      <ul>
+        <li>ECGs, POCUS views and loops, chest and other X-rays, CT head and body, MRI brain, airway views, nerve block ultrasound</li>
+        <li>Normal examples as well as abnormal ones</li>
+        <li>Images from different machines and different patients</li>
+      </ul>
+      <h4>What you get</h4>
+      <ul>
+        <li>Your name or institution on each image you contributed</li>
+        <li>A mention on the Instagram page when your images go live</li>
+      </ul>
+      <a class="btn" href="https://resuswithless.github.io/upload.html" target="_blank" rel="noopener" data-role="images">Upload images</a>
+    </article>
+
+    <article class="way missing">
+      <p class="n">2 · Review</p>
+      <h3>Review the content</h3>
+      <p>Every rule, dose and image label is checked by a clinician before it is marked as reviewed.</p>
+      <h4>Who we are looking for</h4>
+      <ul>
+        <li>Emergency physicians, intensivists, anaesthetists, neurologists, toxicologists</li>
+        <li>Radiologists and POCUS-experienced emergency physicians for image labels</li>
+        <li>Senior residents and pharmacists for drug tables</li>
+      </ul>
+      <h4>What you get</h4>
+      <ul>
+        <li>A named "Reviewed by" line on the topics you signed, with the date and version you reviewed</li>
+        <li>You choose how much to take on</li>
+      </ul>
+      <a class="btn" href="#join" data-role="review">Offer to review</a>
+    </article>
+
+    <article class="way missing">
+      <p class="n">3 · Content</p>
+      <h3>Share a case or a pearl</h3>
+      <p>The Resus With Less Instagram page posts every Monday. Ideas from the community shape the series.</p>
+      <h4>What we need</h4>
+      <ul>
+        <li>A teaching case, a clinical pearl, a myth worth busting or a "your call" scenario</li>
+        <li>A question you wish someone had answered when you were a resident</li>
+      </ul>
+      <h4>What you get</h4>
+      <ul>
+        <li>Credit on the post, if you want it</li>
+        <li>Every number we post is checked against the primary source and cited on screen</li>
+      </ul>
+      <a class="btn" href="#join" data-role="ideas">Share an idea</a>
+    </article>
+
+    <article class="way missing">
+      <p class="n">4 · Suggest</p>
+      <h3>Tell us what to build</h3>
+      <p>Residents, this one is for you. If the apps had one more module, one missing drug, or one screen that works better, we want to know.</p>
+      <h4>What we need</h4>
+      <ul>
+        <li>A module or tool you wish you had on shift</li>
+        <li>A situation where you got stuck or had to ask for help</li>
+        <li>Something confusing, missing or wrong in an app or on the page</li>
+      </ul>
+      <h4>What you get</h4>
+      <ul>
+        <li>Every suggestion is read, and credit if we build it, if you want it</li>
+        <li>Anything that looks like a clinical error is checked first</li>
+      </ul>
+      <a class="btn" href="#join" data-role="suggest">Send a suggestion</a>
+    </article>
+
+  </div>
+</div>
+</section>
+
+<section id="rules">
+<style>
+.rules{display:grid;gap:16px}
+.rule{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:20px}
+.rule h3{font-size:1.15rem;font-weight:800;margin-bottom:10px}
+.rule ul{margin:0;padding:0;list-style:none}
+.rule li{position:relative;padding-left:28px;margin-bottom:8px}
+.rule li::before{position:absolute;left:0;top:0;font-weight:800}
+.rule.do li::before{content:"✓";color:#1B7F4B}
+.rule.dont li::before{content:"✕";color:var(--coral-ink)}
+.rule.dont{border-color:var(--coral)}
+@media(min-width:680px){.rules{grid-template-columns:1fr 1fr}}
+</style>
+<div class="wrap">
+  <h2>Before you send an image</h2>
+  <p class="lead">Patient privacy comes first. We clean every image again on our side, but the first check is yours.</p>
+  <div class="rules">
+    <div class="rule do">
+      <h3>Do</h3>
+      <ul>
+        <li>Send only images you own or have written permission to share</li>
+        <li>Make sure your hospital or ethics rules allow you to share it</li>
+        <li>Export DICOM to PNG or JPG first, and pick one frame from a clip if it is a single view</li>
+        <li>Black out every name, ID, age or date of birth, hospital number, date, time, hospital name and bed number</li>
+        <li>Check the corners and edges, and the side panel on ultrasound</li>
+        <li>Tell us the source and the licence if the image is not your own</li>
+      </ul>
+    </div>
+    <div class="rule dont">
+      <h3>Do not</h3>
+      <ul>
+        <li>Send images with a face, tattoo or other feature that could identify someone</li>
+        <li>Send identifiable images by Instagram DM, email or WhatsApp</li>
+        <li>Send images from a textbook, journal or paywalled site without permission</li>
+        <li>Guess a label. If you are not sure of the diagnosis, say so</li>
+      </ul>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="how" style="background:var(--navy);color:var(--white)">
+<style>
+.steps{counter-reset:s;display:grid;gap:14px;margin:0;padding:0;list-style:none}
+.steps li{counter-increment:s;position:relative;padding:18px 18px 18px 64px;border:1px solid rgba(255,255,255,.2);border-radius:14px}
+.steps li::before{content:counter(s);position:absolute;left:18px;top:16px;width:32px;height:32px;border-radius:50%;background:var(--coral);color:var(--navy);display:grid;place-items:center;font:800 1rem var(--display)}
+.steps b{display:block;font:800 1.1rem var(--display);margin-bottom:2px}
+.steps span{color:#C9D6EA}
+#how .lead{color:#C9D6EA}
+</style>
+<div class="wrap">
+  <h2>What happens to what you send</h2>
+  <p class="lead">Nothing goes into an app on our word alone.</p>
+  <ol class="steps">
+    <li><b>You upload your images on our upload page</b><span>Add the image, a short title and your details. Teaching notes are welcome but optional. Images never travel through direct messages.</span></li>
+    <li><b>We clean and log it</b><span>Metadata is stripped, black boxes are burned into the pixels, and the source and licence are recorded.</span></li>
+    <li><b>Two reviewers read it independently</b><span>A third reviewer settles any disagreement. A separate check covers rights and privacy.</span></li>
+    <li><b>It goes live with your credit</b><span>Only items signed by a named reviewer are included in the apps.</span></li>
+  </ol>
+</div>
+</section>
+
+<section id="credit">
+<style>
+.facts{display:grid;gap:14px}
+.fact{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:20px}
+.fact h3{font-size:1.1rem;font-weight:800;margin-bottom:6px}
+.fact p{color:var(--muted)}
+@media(min-width:680px){.facts{grid-template-columns:1fr 1fr}}
+</style>
+<div class="wrap">
+  <h2>Credit and rights</h2>
+  <p class="lead">Plain terms, agreed before anything is used.</p>
+  <div class="facts">
+    <div class="fact"><h3>You keep your work</h3><p>You stay the owner of your images and writing. You give us permission to use them in the RWL apps and on the Instagram page.</p></div>
+    <div class="fact"><h3>Credit is your choice</h3><p>Name, role and institution appear only if you say yes, and exactly as you write them.</p></div>
+    <div class="fact"><h3>You can withdraw</h3><p>Ask us to remove an image or your name at any time and we will take it out of the next release.</p></div>
+    <div class="fact"><h3>Reviewed means signed</h3><p>A topic shows "Reviewed by" only after a named clinician has signed it. Until then it is marked as not reviewed.</p></div>
+  </div>
+</div>
+</section>
+
+<section id="join" style="background:var(--white)">
+<style>
+.roles{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+.roles button{min-height:46px;padding:0 18px;border-radius:999px;border:2px solid var(--line);background:var(--white);color:var(--ink);font:600 1rem var(--body);cursor:pointer}
+.roles button[aria-pressed="true"]{border-color:var(--coral);background:var(--coral);color:var(--navy)}
+.msgbox{padding:18px;background:var(--paper)}
+.msgbox label{display:block;font:600 .85rem var(--body);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.msgbox textarea{width:100%;min-height:270px;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--white);color:var(--ink);font:400 1rem/1.5 var(--body);resize:vertical}
+.msgactions{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px;align-items:center}
+.status{font-weight:600;color:#1B7F4B;min-height:1.5em}
+.note{margin-top:16px;color:var(--muted);font-size:.95rem}
+</style>
+<div class="wrap">
+  <h2>Join in a few minutes</h2>
+  <p class="lead">Pick how you want to help and tap the button. Images go to our upload page. Everything else goes through a short form. If you prefer, copy the message below and send it to us on Instagram instead.</p>
+  <div class="roles" role="group" aria-label="How do you want to help?">
+    <button type="button" data-role="images" aria-pressed="true">Images</button>
+    <button type="button" data-role="review" aria-pressed="false">Review</button>
+    <button type="button" data-role="ideas" aria-pressed="false">Case or idea</button>
+    <button type="button" data-role="suggest" aria-pressed="false">Suggestion</button>
+  </div>
+  <p style="margin:18px 0 6px"><a class="btn" id="formBtn" href="#" target="_blank" rel="noopener" style="font-size:1.1rem;padding:16px 24px">Open the form</a></p>
+  <p class="note" style="margin:10px 0 18px">Or, if you prefer, send us a short message on Instagram:</p>
+  <div class="msgbox missing">
+    <label for="msg">Message to send on Instagram (edit the blanks)</label>
+    <textarea id="msg"></textarea>
+    <div class="msgactions">
+      <button type="button" class="btn" id="copy">Copy message</button>
+      <a class="btn ghost" href="https://www.instagram.com/resuswithless/" target="_blank" rel="noopener">Open @resuswithless</a>
+      <span class="status" id="status" role="status" aria-live="polite"></span>
+    </div>
+  </div>
+  <p class="note">Send only this interest message by DM. Do not attach patient images. We reply with how to send your images.</p>
+</div>
+</section>
+
+<section id="safety">
+<style>
+.safety{padding:20px;background:var(--white)}
+.safety h3{font-size:1.1rem;font-weight:800;margin-bottom:6px}
+.safety p{color:var(--muted)}
+</style>
+<div class="wrap">
+  <div class="safety missing">
+    <h3>Important</h3>
+    <p>RWL is for learning and reference by trained clinicians. The apps are still being built and tested, and no part of them replaces clinical judgement, local protocols or senior advice.</p>
+  </div>
+</div>
+</section>
+
+</main>
+
+<footer style="background:var(--navy);color:var(--white);padding:32px 0 40px">
+<style>
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:center}
+.foot p{color:#C9D6EA;font-size:.95rem}
+.foot a{color:var(--coral);font-weight:600}
+</style>
+<div class="wrap foot">
+  <div class="mark"><img src="data:image/png;base64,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" alt="" width="42" height="34" style="border-radius:8px">Resus With Less</div>
+  <p>Follow <a href="https://www.instagram.com/resuswithless/" target="_blank" rel="noopener">@resuswithless</a> · Your wingman on shift</p>
+</div>
+</footer>
+
+<script>
+(function(){
+  var T={
+    images:"Hi RWL team, I would like to contribute images.\n\nTypes (ECG, POCUS, X-ray, CT, MRI, airway, other): ___\nApproximate number: ___\nThey are my own images, or I have permission to share them: yes / no\nCredit me as (or write \"no credit\"): ___",
+    review:"Hi RWL team, I would like to help review content.\n\nMy role and specialty: ___\nAreas I can review (airway, neuro, arrest, POCUS, radiology, drugs, other): ___\nCredit me as (or write \"no credit\"): ___",
+    ideas:"Hi RWL team, I have an idea for the page.\n\nTopic: ___\nFormat (case, pearl, myth, your-call scenario): ___\nCredit me as (or write \"no credit\"): ___",
+    suggest:"Hi RWL team, I have a suggestion.\n\nType (new module, missing drug or score, something to fix, other): ___\nWhat I wish the app did: ___\nThe situation where it would help on shift: ___\nMy role (resident, fellow, consultant, nurse, paramedic, other): ___\nCredit me as (or write \"no credit\"): ___"
+  };
+  /* Paste the Google Form link between the quotes to show the "Open the form" button. */
+  var FORM_URL="https://docs.google.com/forms/d/1hRTcNJtzE7zVY9Wtkbiiz1IfKPejJUzjVQ0o5U5RcxU/viewform";
+  var UPLOAD_URL="https://resuswithless.github.io/upload.html"; /* image upload website */
+  var FORM_LINKS={images:"",review:"",ideas:"",suggest:""}; /* pre-filled links, one per track */
+  var formBtn=document.getElementById('formBtn');
+  function formFor(r){return r==='images'?UPLOAD_URL:(FORM_LINKS[r]||FORM_URL)}
+  document.querySelectorAll('.way a[data-role]').forEach(function(a){
+    var u=formFor(a.dataset.role);
+    if(u){a.href=u;a.target='_blank';a.rel='noopener'}
+  });
+  var msg=document.getElementById('msg'),status=document.getElementById('status');
+  var btns=document.querySelectorAll('.roles button');
+  function pick(r){
+    btns.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.role===r))});
+    msg.value=T[r];status.textContent='';
+    var u=formFor(r);
+    formBtn.textContent=(r==='images')?'Upload your images':'Open the form';
+    if(u){formBtn.href=u;formBtn.hidden=false}else{formBtn.hidden=true}
+  }
+  btns.forEach(function(b){b.addEventListener('click',function(){pick(b.dataset.role)})});
+  document.querySelectorAll('a[data-role]').forEach(function(a){a.addEventListener('click',function(){if(a.dataset.role!=='images')pick(a.dataset.role)})});
+  document.getElementById('copy').addEventListener('click',function(){
+    function ok(){status.textContent='Copied. Paste it into a DM.'}
+    function fail(){msg.focus();msg.select();status.textContent='Select the text and copy it.'}
+    try{navigator.clipboard.writeText(msg.value).then(ok,fail)}catch(e){fail()}
+  });
+  pick('images');
+})();
+</script>
+</body>
+</html>

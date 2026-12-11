@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contribute to RWL</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0B1F3A; --coral:#FF6B5B; --coral-ink:#C7321F; --paper:#F4F7FB; --white:#fff;
+  --ink:#0B1F3A; --muted:#44566E; --line:#8396AE; --soft:#C5D1E0; --ok:#1B7F4B;
+  --forest:#0F3D33; --lime:#C7EA8A; --viewer:#0B1210; --amber:#F2B84B; --amber-bg:#FFF3D6; --app-bg:#F3F7F2;
+  --display:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif;
+  --body:'Public Sans','Segoe UI',system-ui,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 18px/1.55 var(--body);-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:var(--display);line-height:1.12;margin:0;letter-spacing:-.01em;text-wrap:balance}
+p{margin:0}
+a{color:inherit}
+.skip{position:absolute;left:-999px;top:8px;background:var(--coral);color:var(--navy);padding:10px 14px;border-radius:8px;font-weight:600;z-index:50}
+.skip:focus{left:8px}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+[hidden]{display:none!important}
+
+.top{background:var(--navy);color:#fff}
+.top .in{max-width:1100px;margin:0 auto;padding:16px 20px;display:flex;align-items:center;gap:12px}
+.mark{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:var(--coral);color:var(--navy);font:800 1.1rem var(--display)}
+.top b{font:800 1.1rem var(--display)}
+.intro{max-width:1100px;margin:0 auto;padding:28px 20px 8px}
+.intro h1{font-size:clamp(1.9rem,7vw,2.8rem);font-weight:800;margin-bottom:10px}
+.intro p{color:var(--muted);max-width:62ch}
+
+.layout{max-width:1100px;margin:0 auto;padding:16px 20px 56px;display:grid;gap:20px;grid-template-columns:minmax(0,1fr);grid-template-areas:"form" "preview" "send"}
+#form{grid-area:form;display:grid;gap:20px}
+#previewcol{grid-area:preview}
+#sendbox{grid-area:send}
+@media(min-width:960px){
+  .layout{grid-template-columns:minmax(0,1fr) 380px;grid-template-areas:"form preview" "send preview";align-items:start}
+  #previewcol{position:sticky;top:16px}
+}
+.card{background:var(--white);border:1px solid var(--soft);border-radius:18px;padding:22px}
+.card>h2{font-size:1.45rem;font-weight:800;margin-bottom:4px;display:flex;gap:12px;align-items:center}
+.num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;font:800 1rem var(--display);flex:none}
+.hint{color:var(--muted);font-size:.95rem;margin:2px 0 16px}
+.f{margin-top:18px}
+.f label,.f .lab{display:block;font-weight:600;margin-bottom:6px}
+.f .opt{font-weight:400;color:var(--muted)}
+.f small{display:block;color:var(--muted);font-size:.9rem;margin-top:4px}
+input[type=text],input[type=email],select,textarea{width:100%;min-height:50px;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font:400 1rem/1.4 var(--body)}
+textarea{min-height:110px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--navy)}
+.row2{display:grid;gap:0 16px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:620px){.row2{grid-template-columns:1fr 1fr}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:12px;border:2px solid var(--coral);background:var(--coral);color:var(--navy);font:600 1rem var(--body);cursor:pointer;text-decoration:none}
+.btn.ghost{background:#fff;border-color:var(--navy);color:var(--navy)}
+.btn.small{min-height:44px;padding:0 14px;font-size:.95rem}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.drop{display:block;padding:22px;border:2px dashed var(--coral);border-radius:16px;text-align:center;background:#FFF8F6;cursor:pointer}
+.drop b{display:block;font-size:1.1rem}
+.drop input{position:absolute;opacity:0;width:1px;height:1px}
+.drop:focus-within{outline:3px solid var(--coral);outline-offset:3px}
+.files{display:grid;gap:14px;margin-top:16px}
+.file{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;padding:14px;border:1px solid var(--soft);border-radius:14px;background:var(--paper)}
+.file .th{width:96px;height:96px;border-radius:10px;background:var(--viewer);overflow:hidden;display:grid;place-items:center}
+.file .th img,.file .th video{width:100%;height:100%;object-fit:contain}
+.file .ctl{display:grid;gap:8px;min-width:0}
+.file .btns{display:flex;flex-wrap:wrap;gap:8px}
+.file select,.file input[type=text]{min-height:44px;padding:8px 12px}
+.tick{display:flex;gap:12px;align-items:flex-start;margin-top:14px}
+.tick input{width:26px;height:26px;margin-top:2px;flex:none;accent-color:var(--navy)}
+.tick label{font-weight:500;margin:0}
+.radio{display:flex;gap:12px;align-items:flex-start;margin-top:10px}
+.radio input{width:24px;height:24px;margin-top:3px;flex:none;accent-color:var(--navy)}
+.warn{margin-top:16px;padding:14px 16px;border-radius:12px;border:2px solid var(--amber);background:var(--amber-bg)}
+.warn.block{border-color:var(--coral-ink);background:#FDECE9}
+.warn b{display:block;margin-bottom:4px}
+.warn ul{margin:0;padding-left:20px}
+.err{color:#B3261E;font-weight:600;margin-top:12px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+
+details.more{margin-top:18px;border:2px dashed var(--coral);border-radius:14px;padding:0 16px 16px;background:#FFF8F6}
+details.more summary{cursor:pointer;font-weight:700;padding:12px 0;min-height:48px;display:flex;align-items:center}
+details.more summary small{font-weight:400;color:var(--muted);margin-left:8px}
+/* ---- preview: how it looks in the app ---- */
+.pv-head{margin-bottom:10px}
+.pv-head h2{font-size:1.2rem;font-weight:800}
+.pv-head p{font-size:.9rem;color:var(--muted)}
+.phone{max-width:360px;margin:0 auto;border:7px solid var(--navy);border-radius:34px;overflow:hidden;background:var(--app-bg);color:var(--forest);font-size:16px;line-height:1.45}
+.strip{background:var(--forest);color:var(--lime);font-size:.8rem;padding:8px 14px;font-weight:600}
+.viewer{position:relative;background:var(--viewer);aspect-ratio:4/3;display:grid;place-items:center}
+.viewer img,.viewer video{width:100%;height:100%;object-fit:contain}
+.viewer .ph{color:#9DB3AA;font-size:.9rem;text-align:center;padding:16px;border:2px dashed #3C5A50;border-radius:12px;margin:14px}
+.pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:.78rem;font-weight:700;background:var(--lime);color:var(--forest)}
+.viewer .pill{position:absolute;left:10px;top:10px}
+.thumbs{display:flex;gap:8px;padding:10px 12px;background:#10201B;overflow-x:auto}
+.thumbs button{flex:none;width:56px;height:44px;border-radius:8px;border:2px solid #3C5A50;background:#000;padding:0;overflow:hidden;cursor:pointer}
+.thumbs button[aria-pressed=true]{border-color:var(--lime)}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.body{padding:14px}
+.body h3{font:800 1.2rem var(--display);color:var(--forest)}
+.meta{color:#4B6B60;font-size:.85rem;margin:4px 0 10px}
+.q{font-weight:600;margin-bottom:10px}
+.blk{margin-top:12px;padding:10px 12px;border-radius:12px}
+.blk h4{margin:0 0 4px;font:700 .8rem var(--body);letter-spacing:.05em;text-transform:uppercase}
+.blk ul{margin:0;padding-left:20px}
+.look{background:#E6F2D6}
+.look label{display:flex;gap:8px;align-items:flex-start;margin-bottom:4px}
+.look input{margin-top:4px;accent-color:var(--forest)}
+.pit{background:var(--amber-bg);border-left:5px solid var(--amber)}
+.red{background:#FDECE9;border-left:5px solid var(--coral);color:#6B1A10}
+.cons{background:#fff;border:2px solid var(--lime)}
+.empty{border:2px dashed var(--coral);background:#fff;color:#6a7d76;font-size:.9rem}
+.credit{margin-top:12px;font-size:.8rem;color:#4B6B60}
+.foot{margin-top:10px;padding-top:10px;border-top:1px solid #CFE0D6;font-size:.78rem;color:#4B6B60}
+
+#sendbox .card{display:grid;gap:12px}
+.prog{margin:0;padding:0;list-style:none}
+.prog li{padding:8px 0;border-bottom:1px solid var(--soft)}
+.ok{color:var(--ok);font-weight:700}
+.done{text-align:center;padding:12px 0}
+.done h2{font-size:1.7rem;margin-bottom:8px}
+.ref{display:inline-block;padding:6px 14px;border-radius:10px;background:var(--navy);color:#fff;font-weight:700;letter-spacing:.06em;margin:10px 0}
+
+/* cover-text editor */
+.ov{position:fixed;inset:0;background:rgba(11,31,58,.86);z-index:40;display:grid;place-items:center;padding:12px}
+.ov .box{background:#fff;border-radius:16px;padding:14px;max-width:min(96vw,760px);max-height:96vh;display:grid;gap:10px;overflow:auto}
+.ov canvas{max-width:100%;max-height:60vh;touch-action:none;border-radius:8px;cursor:crosshair;background:#000;display:block;margin:0 auto}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#form">Skip to the form</a>
+<header class="top"><div class="in"><span class="mark" aria-hidden="true">R</span><b>Resus With Less</b></div></header>
+
+<div class="intro">
+  <h1>Contribute a teaching image</h1>
+  <p>Thank you for helping. It takes about 3 minutes. We only need an image, a short title and your name. Teaching text is optional: add as much or as little as you like, and our reviewers will fill the gaps. Nothing is used until it has been checked, and you can ask us to remove it at any time.</p>
+</div>
+
+<main class="layout">
+<form id="form" novalidate autocomplete="off">
+
+  <section class="card" aria-labelledby="h1s">
+    <h2 id="h1s"><span class="num" aria-hidden="true">1</span>Images</h2>
+    <p class="hint">Up to 4 files for one finding, for example one normal and one abnormal. The first one is the main image.</p>
+    <label class="drop" id="drop">
+      <b>Choose images or a short clip</b>
+      <span>JPG, PNG, WebP, GIF, MP4 or WebM</span>
+      <input type="file" id="pick" accept="image/png,image/jpeg,image/webp,image/gif,video/mp4,video/webm" multiple>
+    </label>
+    <div class="files" id="files" aria-live="polite"></div>
+    <div class="warn" style="margin-top:16px"><b>Before you add an image</b>
+      Cover every name, ID, date of birth, hospital number, date, time, hospital name and bed number. Check the corners, edges and the side panel on ultrasound. On an ECG, cover the header. Use the "Cover text" button on each image. Leave out faces and tattoos.</div>
+  </section>
+
+  <section class="card" aria-labelledby="h2s">
+    <h2 id="h2s"><span class="num" aria-hidden="true">2</span>What it shows</h2>
+    <p class="hint">Just the basics. Everything else is optional.</p>
+    <div class="row2">
+      <div class="f"><label for="modality">Type of image</label>
+        <select id="modality" required>
+          <option value="">Choose one</option>
+          <option>POCUS (ultrasound)</option><option>CT head</option><option>CT body or spine</option><option>MRI brain</option>
+          <option>Chest X-ray</option><option>Other X-ray</option><option>ECG</option><option>Airway view</option>
+          <option>Nerve block ultrasound</option><option>Other</option>
+        </select></div>
+      <div class="f"><label for="finding">Short title</label><input type="text" id="finding" maxlength="120" required placeholder="Pneumothorax: absent lung sliding"></div>
+    </div>
+    <details class="more" id="teach">
+      <summary>Add teaching text <small>optional, it helps a lot</small></summary>
+      <div class="row2">
+        <div class="f"><label for="view">View or sequence</label><input type="text" id="view" maxlength="120" placeholder="M-mode, right second intercostal space"></div>
+        <div class="f"><label for="confirmed">How was it confirmed?</label>
+          <select id="confirmed">
+            <option value="">Not sure or skip</option><option>CT or MRI</option><option>Surgery or procedure</option><option>Follow-up or outcome</option>
+            <option>Expert read</option><option>Normal volunteer or phantom</option><option>Not confirmed</option>
+          </select></div>
+      </div>
+      <div class="f"><label for="question">The question it answers</label><input type="text" id="question" maxlength="160" placeholder="Is there a pneumothorax?"></div>
+      <div class="f"><label for="why">Why it matters <span class="opt">(one line)</span></label><input type="text" id="why" maxlength="200" placeholder="Missed tension pneumothorax can cause arrest."></div>
+      <div class="f"><label for="look">What to look for <span class="opt">(one point per line)</span></label>
+        <textarea id="look" maxlength="1200" placeholder="Absent sliding at the pleural line&#10;Barcode sign on M-mode&#10;Lung point, if seen"></textarea></div>
+      <div class="f"><label for="pit">Pitfalls and mimics <span class="opt">(one per line)</span></label>
+        <textarea id="pit" maxlength="1000" placeholder="Right main bronchus intubation&#10;Pleural adhesions"></textarea></div>
+      <div class="f"><label for="red">Red flags <span class="opt">(one per line)</span></label>
+        <textarea id="red" maxlength="800" placeholder="Hypotension with distended neck veins"></textarea></div>
+      <div class="f"><label for="cons">If present, consider <span class="opt">(one per line)</span></label>
+        <textarea id="cons" maxlength="800" placeholder="Call for senior help&#10;Prepare for chest drain"></textarea>
+        <small>Use "consider", not instructions. Reviewers will check the wording.</small></div>
+      <div class="f"><label for="alt">Description for screen readers <span class="opt">(one sentence)</span></label><input type="text" id="alt" maxlength="250" placeholder="M-mode image with a barcode pattern below the pleural line"></div>
+      <div class="f"><label for="same">Are all the images from the same patient?</label>
+        <select id="same"><option>Not sure</option><option>Yes, all from the same patient</option><option>No, different patients</option></select></div>
+    </details>
+    <div id="warn"></div>
+  </section>
+
+  <section class="card" aria-labelledby="h3s">
+    <h2 id="h3s"><span class="num" aria-hidden="true">3</span>Source and rights</h2>
+    <div class="f"><label for="source">Where does it come from?</label>
+      <select id="source" required>
+        <option value="">Choose one</option>
+        <option>My own clinical images</option><option>My institution, with written permission</option>
+        <option>Volunteer or colleague scan</option><option>Training phantom</option><option>My own drawing</option>
+        <option>Open licence (CC0, CC BY, CC BY-SA)</option><option>Other</option>
+      </select></div>
+    <div id="openbox" hidden>
+      <div class="row2">
+        <div class="f"><label for="licence">Licence</label>
+          <select id="licence"><option value="">Choose one</option><option>CC0</option><option>CC BY</option><option>CC BY-SA</option><option>Other</option></select></div>
+        <div class="f"><label for="url">Link to the image page</label><input type="text" id="url" maxlength="300" placeholder="https://"></div>
+      </div>
+    </div>
+    <details class="more">
+      <summary>More details <small>optional</small></summary>
+      <div class="f"><label for="credit">Credit line to show with the image</label><input type="text" id="credit" maxlength="140" placeholder="Image: Dr A. Sharma"></div>
+      <div class="row2">
+        <div class="f"><label for="device">Machine and probe or scanner</label><input type="text" id="device" maxlength="100"></div>
+        <div class="f"><label for="perm">Permission reference</label><input type="text" id="perm" maxlength="100"><small>If your hospital or ethics committee gave permission.</small></div>
+      </div>
+    </details>
+    <div class="tick"><input type="checkbox" id="c1" required><label for="c1">The images are de-identified (no names, IDs, dates, hospital names, faces or tattoos), and I own them or have permission to share them.</label></div>
+    <div class="tick"><input type="checkbox" id="c2" required><label for="c2">RWL may use, edit and label these images and my text in its apps and on its Instagram page. I can ask for them to be removed at any time.</label></div>
+  </section>
+
+  <section class="card" aria-labelledby="h4s">
+    <h2 id="h4s"><span class="num" aria-hidden="true">4</span>About you</h2>
+    <div class="row2">
+      <div class="f"><label for="name">Your name</label><input type="text" id="name" maxlength="80" required autocomplete="name"></div>
+      <div class="f"><label for="email">Your email</label><input type="email" id="email" maxlength="120" required autocomplete="email"></div>
+    </div>
+    <div class="row2">
+      <div class="f"><label for="role">Your role <span class="opt">(optional)</span></label>
+        <select id="role"><option value="">Skip</option><option>Resident</option><option>Fellow</option><option>Consultant or specialist</option><option>Nurse</option><option>Paramedic</option><option>Radiologist or sonographer</option><option>Student</option><option>Other</option></select></div>
+      <div class="f"><label for="inst">Institution <span class="opt">(optional)</span></label><input type="text" id="inst" maxlength="100" autocomplete="organization"></div>
+    </div>
+    <div class="f"><span class="lab" id="crl">How should we credit you?</span>
+      <div role="radiogroup" aria-labelledby="crl">
+        <div class="radio"><input type="radio" name="cp" id="cp1" value="Name and institution" checked><label for="cp1">Name and institution</label></div>
+        <div class="radio"><input type="radio" name="cp" id="cp2" value="Name only"><label for="cp2">Name only</label></div>
+        <div class="radio"><input type="radio" name="cp" id="cp3" value="Anonymous"><label for="cp3">No credit, keep me anonymous</label></div>
+      </div></div>
+    <div class="f" id="codebox" hidden><label for="code">Access code</label><input type="text" id="code" maxlength="40" autocomplete="off"><small>You received this code from the RWL team.</small></div>
+    <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input type="text" id="website" tabindex="-1" autocomplete="off"></div>
+  </section>
+</form>
+
+<aside id="previewcol" aria-labelledby="pvh">
+  <div class="pv-head"><h2 id="pvh">How it could look in the app</h2><p>A draft layout. The final design may change. It updates as you type.</p></div>
+  <div class="phone" id="phone"></div>
+</aside>
+
+<div id="sendbox">
+  <div class="card" id="sendcard">
+    <h2 style="font-size:1.35rem">Check and send</h2>
+    <p class="hint" style="margin:0">Two reviewers read every image independently before it is used. You will get a confirmation email.</p>
+    <div id="msg" role="alert" class="err" hidden></div>
+    <ul class="prog" id="prog" aria-live="polite"></ul>
+    <button type="button" class="btn" id="send">Send my contribution</button>
+  </div>
+  <div class="card done" id="donecard" hidden tabindex="-1">
+    <h2>Thank you</h2>
+    <p>Your contribution is saved. We emailed a confirmation.</p>
+    <div class="ref" id="refid"></div>
+    <p>Quote this reference if you want to change or remove it.</p>
+    <p style="margin-top:14px"><button type="button" class="btn ghost" id="again">Add another image</button></p>
+  </div>
+</div>
+</main>
+
+<div class="ov" id="ov" hidden role="dialog" aria-modal="true" aria-label="Cover text on image">
+  <div class="box">
+    <p><b>Drag on the image to draw black boxes over anything that could identify a patient.</b></p>
+    <canvas id="cv"></canvas>
+    <div style="display:flex;flex-wrap:wrap;gap:8px">
+      <button type="button" class="btn small ghost" id="cvUndo">Undo</button>
+      <button type="button" class="btn small ghost" id="cvClear">Clear all</button>
+      <button type="button" class="btn small ghost" id="cvCancel">Cancel</button>
+      <button type="button" class="btn small" id="cvApply">Apply</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var NEEDS_CODE = false;
+  var MAX_FILES = 4, MAX_SIDE = 1600, MAX_VIDEO = 15 * 1024 * 1024;
+  var items = [], active = 0, uid = 0, editing = null;
+  var $ = function (id) { return document.getElementById(id); };
+  var v = function (id) { return $(id).value.trim(); };
+
+  if (NEEDS_CODE) $('codebox').hidden = false;
+
+  /* ---------- helpers ---------- */
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function lines(s, max) { return String(s).split(/\r?\n/).map(function (x) { return x.trim(); }).filter(Boolean).slice(0, max || 8); }
+  function canvasOf(img, w, h) { var c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d').drawImage(img, 0, 0, w, h); return c; }
+  function burn(it) {
+    var c = it.canvas, x = c.getContext('2d');
+    x.drawImage(it.orig, 0, 0);
+    x.fillStyle = '#000';
+    it.rects.forEach(function (r) { x.fillRect(r.x, r.y, r.w, r.h); });
+  }
+
+  /* ---------- adding files ---------- */
+  $('pick').addEventListener('change', function () {
+    var list = Array.prototype.slice.call(this.files);
+    this.value = '';
+    $('msg').hidden = true;
+    list.forEach(function (f) {
+      if (items.length >= MAX_FILES) { showMsg('You can add up to ' + MAX_FILES + ' files for one finding.'); return; }
+      if (/^video\//.test(f.type)) {
+        if (f.size > MAX_VIDEO) { showMsg('Clips must be under 15 MB: ' + f.name); return; }
+        addItem({ kind: 'video', file: f, url: URL.createObjectURL(f), mime: f.type });
+      } else if (/^image\//.test(f.type)) {
+        loadImage(f);
+      } else { showMsg('This file type is not accepted: ' + f.name); }
+    });
+  });
+  function loadImage(f) {
+    var done = function (src, w, h) {
+      var s = Math.min(1, MAX_SIDE / Math.max(w, h));
+      var W = Math.max(1, Math.round(w * s)), H = Math.max(1, Math.round(h * s));
+      var orig = canvasOf(src, W, H);
+      var canvas = document.createElement('canvas'); canvas.width = W; canvas.height = H;
+      var it = { kind: 'image', orig: orig, canvas: canvas, rects: [], mime: 'image/jpeg' };
+      burn(it); it.url = canvas.toDataURL('image/jpeg', .85);
+      addItem(it);
+    };
+    var fail = function () { showMsg('Could not read this image: ' + f.name); };
+    if (window.createImageBitmap) {
+      createImageBitmap(f, { imageOrientation: 'from-image' }).then(function (b) { done(b, b.width, b.height); }, function () { viaImg(); });
+    } else viaImg();
+    function viaImg() {
+      var u = URL.createObjectURL(f), im = new Image();
+      im.onload = function () { done(im, im.naturalWidth, im.naturalHeight); URL.revokeObjectURL(u); };
+      im.onerror = fail; im.src = u;
+    }
+  }
+  function addItem(it) {
+    it.id = ++uid; it.role = items.length ? 'Abnormal' : 'Normal'; it.caption = '';
+    items.push(it); renderFiles(); renderPreview();
+  }
+
+  /* ---------- file cards ---------- */
+  function renderFiles() {
+    var box = $('files'); box.textContent = '';
+    items.forEach(function (it, i) {
+      var card = el('div', 'file');
+      var th = el('div', 'th');
+      if (it.kind === 'video') { var vd = document.createElement('video'); vd.src = it.url; vd.muted = true; vd.setAttribute('aria-label', 'Clip ' + (i + 1)); th.appendChild(vd); }
+      else { var im = new Image(); im.src = it.url; im.alt = 'Image ' + (i + 1) + ' thumbnail'; th.appendChild(im); }
+      var ctl = el('div', 'ctl');
+      var t = el('b', null, (i === 0 ? 'Main image' : 'Image ' + (i + 1)) + (it.kind === 'video' ? ' (clip)' : ''));
+      var sel = document.createElement('select'); sel.setAttribute('aria-label', 'What image ' + (i + 1) + ' shows');
+      ['Normal', 'Abnormal', 'Labelled or annotated', 'Not sure'].forEach(function (o) { var op = el('option', null, o); if (o === it.role) op.selected = true; sel.appendChild(op); });
+      sel.addEventListener('change', function () { it.role = sel.value; renderPreview(); });
+      var cap = document.createElement('input'); cap.type = 'text'; cap.maxLength = 120; cap.value = it.caption; cap.placeholder = 'Short caption, for example "Right lung, M-mode"';
+      cap.setAttribute('aria-label', 'Caption for image ' + (i + 1));
+      cap.addEventListener('input', function () { it.caption = cap.value; renderPreview(); });
+      var btns = el('div', 'btns');
+      if (it.kind === 'image') {
+        var cb = el('button', 'btn small ghost', it.rects.length ? 'Cover text (' + it.rects.length + ')' : 'Cover text'); cb.type = 'button';
+        cb.addEventListener('click', function () { openEditor(it); }); btns.appendChild(cb);
+      }
+      if (i > 0) { var mb = el('button', 'btn small ghost', 'Make main'); mb.type = 'button'; mb.addEventListener('click', function () { items.splice(i, 1); items.unshift(it); active = 0; renderFiles(); renderPreview(); }); btns.appendChild(mb); }
+      var rb = el('button', 'btn small ghost', 'Remove'); rb.type = 'button'; rb.setAttribute('aria-label', 'Remove image ' + (i + 1));
+      rb.addEventListener('click', function () { items.splice(i, 1); active = 0; renderFiles(); renderPreview(); }); btns.appendChild(rb);
+      ctl.appendChild(t); ctl.appendChild(sel); ctl.appendChild(cap); ctl.appendChild(btns);
+      card.appendChild(th); card.appendChild(ctl); box.appendChild(card);
+    });
+  }
+
+  /* ---------- cover-text editor ---------- */
+  var cv = $('cv'), cx = cv.getContext('2d'), draft = [], dragging = null;
+  function openEditor(it) {
+    editing = it; draft = it.rects.map(function (r) { return { x: r.x, y: r.y, w: r.w, h: r.h }; });
+    cv.width = it.orig.width; cv.height = it.orig.height;
+    $('ov').hidden = false; drawEditor(); $('cvApply').focus();
+  }
+  function drawEditor() {
+    cx.drawImage(editing.orig, 0, 0);
+    cx.fillStyle = '#000'; draft.forEach(function (r) { cx.fillRect(r.x, r.y, r.w, r.h); });
+    if (dragging) { cx.strokeStyle = '#FF6B5B'; cx.lineWidth = Math.max(3, cv.width / 250); cx.strokeRect(dragging.x, dragging.y, dragging.w, dragging.h); }
+  }
+  function pt(e) { var b = cv.getBoundingClientRect(); return { x: (e.clientX - b.left) * cv.width / b.width, y: (e.clientY - b.top) * cv.height / b.height }; }
+  cv.addEventListener('pointerdown', function (e) { var p = pt(e); dragging = { sx: p.x, sy: p.y, x: p.x, y: p.y, w: 0, h: 0 }; cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener('pointermove', function (e) {
+    if (!dragging) return; var p = pt(e);
+    dragging.x = Math.min(dragging.sx, p.x); dragging.y = Math.min(dragging.sy, p.y);
+    dragging.w = Math.abs(p.x - dragging.sx); dragging.h = Math.abs(p.y - dragging.sy); drawEditor();
+  });
+  function endDrag() { if (dragging && dragging.w > 4 && dragging.h > 4) draft.push({ x: dragging.x, y: dragging.y, w: dragging.w, h: dragging.h }); dragging = null; if (editing) drawEditor(); }
+  cv.addEventListener('pointerup', endDrag); cv.addEventListener('pointercancel', endDrag);
+  $('cvUndo').addEventListener('click', function () { draft.pop(); drawEditor(); });
+  $('cvClear').addEventListener('click', function () { draft = []; drawEditor(); });
+  function closeEditor() { $('ov').hidden = true; editing = null; dragging = null; }
+  $('cvCancel').addEventListener('click', closeEditor);
+  $('cvApply').addEventListener('click', function () {
+    editing.rects = draft; burn(editing); editing.url = editing.canvas.toDataURL('image/jpeg', .85);
+    closeEditor(); renderFiles(); renderPreview();
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$('ov').hidden) closeEditor(); });
+
+  /* ---------- source visibility ---------- */
+  $('source').addEventListener('change', function () { $('openbox').hidden = this.value.indexOf('Open licence') !== 0; renderPreview(); });
+
+  /* ---------- text checks ---------- */
+  var TEXT_IDS = ['finding', 'view', 'question', 'why', 'look', 'pit', 'red', 'cons', 'alt', 'credit', 'device', 'perm'];
+  function checkText() {
+    var all = TEXT_IDS.map(function (i) { return v(i); }).join('\n') + '\n' + items.map(function (i) { return i.caption; }).join('\n');
+    var block = [], soft = [];
+    if (/\b\d{6,}\b/.test(all)) block.push('A long number that could be a hospital or ID number');
+    if (/\b\d{1,2}[\/.\-]\d{1,2}[\/.\-]\d{2,4}\b/.test(all)) block.push('A date');
+    if (/\b(MRN|UHID|IP ?no|patient name|DOB|date of birth)\b/i.test(all)) block.push('A word that suggests patient details (MRN, UHID, name or date of birth)');
+    if (/\byou have\b/i.test(all)) soft.push('"You have" reads like a diagnosis of a real patient. Reviewers prefer neutral wording.');
+    if (/\bdiagnosis\b/i.test(all)) soft.push('The word "diagnosis" is avoided in teaching text. Describe the finding instead.');
+    if (/\d\s?%/.test(all)) soft.push('Percentages or probabilities need a cited source. Reviewers may remove them.');
+    if (/\b(give|administer|start|treat with)\b/i.test(v('cons'))) soft.push('"If present, consider" should say "consider", not give instructions.');
+    return { block: block, soft: soft };
+  }
+  function renderWarn() {
+    var r = checkText(), w = $('warn'); w.textContent = '';
+    function box(cls, title, arr) {
+      var d = el('div', 'warn ' + cls); d.appendChild(el('b', null, title));
+      var ul = el('ul'); arr.forEach(function (a) { ul.appendChild(el('li', null, a)); }); d.appendChild(ul); w.appendChild(d);
+    }
+    if (r.block.length) box('block', 'Please remove before sending', r.block);
+    if (r.soft.length) box('', 'Please check the wording', r.soft);
+    return r;
+  }
+
+  /* ---------- preview ---------- */
+  function block(cls, title, arr, checks) {
+    var b = el('div', 'blk ' + cls); b.appendChild(el('h4', null, title));
+    if (checks) {
+      arr.forEach(function (t) { var l = el('label'); var c = document.createElement('input'); c.type = 'checkbox'; l.appendChild(c); l.appendChild(el('span', null, t)); b.appendChild(l); });
+    } else {
+      var ul = el('ul'); arr.forEach(function (t) { ul.appendChild(el('li', null, t)); }); b.appendChild(ul);
+    }
+    return b;
+  }
+  function empty(msg) { var d = el('div', 'blk empty'); d.textContent = msg; return d; }
+  function renderPreview() {
+    renderWarn();
+    var p = $('phone'); p.textContent = '';
+    p.appendChild(el('div', 'strip', 'Teaching images. Not yet reviewed.'));
+    var vw = el('div', 'viewer');
+    if (active >= items.length) active = 0;
+    var it = items[active];
+    if (it) {
+      if (it.kind === 'video') { var vd = document.createElement('video'); vd.src = it.url; vd.controls = true; vd.muted = true; vd.loop = true; vd.playsInline = true; vd.setAttribute('aria-label', 'Teaching clip'); vw.appendChild(vd); }
+      else { var im = new Image(); im.src = it.url; im.alt = v('alt') || 'Your image'; vw.appendChild(im); }
+      vw.appendChild(el('span', 'pill', it.role));
+    } else vw.appendChild(el('div', 'ph', 'Your main image appears here'));
+    p.appendChild(vw);
+    if (items.length > 1) {
+      var th = el('div', 'thumbs');
+      items.forEach(function (t, i) {
+        var b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-pressed', String(i === active));
+        b.setAttribute('aria-label', 'Show image ' + (i + 1) + ', ' + t.role);
+        if (t.kind === 'video') b.textContent = '▶'; else { var m = new Image(); m.src = t.url; m.alt = ''; b.appendChild(m); }
+        b.addEventListener('click', function () { active = i; renderPreview(); });
+        th.appendChild(b);
+      });
+      p.appendChild(th);
+    }
+    var body = el('div', 'body');
+    var title = el('h3', null, v('finding') || 'Finding title');
+    body.appendChild(title);
+    var meta = [v('modality'), v('view'), it && it.caption].filter(Boolean).join(' · ');
+    body.appendChild(el('div', 'meta', meta || 'Type · view'));
+    body.appendChild(el('div', 'q', v('question') || 'The question this image answers (optional)'));
+    var lk = lines(v('look'), 6), pt = lines(v('pit'), 5), rd = lines(v('red'), 4), cs = lines(v('cons'), 4);
+    body.appendChild(lk.length ? block('look', 'Look for', lk, true) : empty('Teaching points appear here if you add them'));
+    body.appendChild(pt.length ? block('pit', 'Pitfalls', pt) : empty('Pitfalls appear here if you add them'));
+    if (rd.length) body.appendChild(block('red', 'Red flags', rd));
+    if (cs.length) body.appendChild(block('cons', 'If present, consider', cs));
+    if (v('why')) { var w = el('p', 'q'); w.style.marginTop = '12px'; w.textContent = 'Why it matters: ' + v('why'); body.appendChild(w); }
+    var cr = [v('credit'), $('source').value.indexOf('Open licence') === 0 && v('licence') ? 'Licence: ' + v('licence') : ''].filter(Boolean).join(' · ');
+    body.appendChild(el('div', 'credit', cr || 'Credit line appears here'));
+    body.appendChild(el('div', 'foot', 'Teaching reference. Compare with your own scan or the radiologist’s report. A normal-looking image does not rule out disease.'));
+    p.appendChild(body);
+  }
+  var pending = false;
+  function schedule() { if (pending) return; pending = true; requestAnimationFrame(function () { pending = false; renderPreview(); }); }
+  ['modality', 'finding', 'view', 'question', 'why', 'look', 'pit', 'red', 'cons', 'alt', 'credit', 'licence'].forEach(function (i) { $(i).addEventListener('input', schedule); $(i).addEventListener('change', schedule); });
+
+  /* ---------- sending ---------- */
+  function showMsg(t) { var m = $('msg'); m.textContent = t; m.hidden = false; }
+  function b64(blob) {
+    return new Promise(function (res, rej) { var fr = new FileReader(); fr.onload = function () { res(String(fr.result).split(',')[1]); }; fr.onerror = function () { rej(new Error('read')); }; fr.readAsDataURL(blob); });
+  }
+  function toBlob(it) {
+    return new Promise(function (res) {
+      if (it.kind === 'video') return res(it.file);
+      it.canvas.toBlob(function (b) { res(b); }, 'image/jpeg', .9);
+    });
+  }
+  var API = "https://script.google.com/macros/s/AKfycbxPECtuKgplmugKgD92oEkJy5iSNAWCiydk6tPla4SL7duFbUJW1SSIOmsKBXAqEu1f/exec";
+  function run(fn) {
+    var args = Array.prototype.slice.call(arguments, 1);
+    return fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fn: fn, args: args }) })
+      .then(function (r) { return r.json(); })
+      .then(function (j) { if (!j.ok) throw new Error(j.error || 'Something went wrong'); return j.result; });
+  }
+  function validate() {
+    $('msg').hidden = true;
+    var f = $('form');
+    if (!items.length) { showMsg('Please add at least one image.'); $('drop').scrollIntoView({ block: 'center' }); return false; }
+    if (!f.checkValidity()) { f.reportValidity(); showMsg('Please complete the highlighted fields.'); return false; }
+    var r = checkText();
+    if (r.block.length) { showMsg('Please remove the items listed under "Please remove before sending".'); $('warn').scrollIntoView({ block: 'center' }); return false; }
+    return true;
+  }
+  $('send').addEventListener('click', function () {
+    if (!validate()) return;
+    var btn = $('send'); btn.disabled = true;
+    var prog = $('prog'); prog.textContent = '';
+    function step(t) { var li = el('li', null, t); prog.appendChild(li); return li; }
+    var meta = {
+      code: v('code'), website: v('website'),
+      name: v('name'), email: v('email'), role: v('role'), institution: v('inst'),
+      creditPref: (document.querySelector('input[name=cp]:checked') || {}).value,
+      modality: v('modality'), finding: v('finding'), view: v('view'), question: v('question'), why: v('why'),
+      look: lines(v('look'), 6), pit: lines(v('pit'), 5), red: lines(v('red'), 4), cons: lines(v('cons'), 4),
+      confirmed: v('confirmed'), alt: v('alt'), same: v('same'),
+      source: v('source'), licence: v('licence'), sourceUrl: v('url'), credit: v('credit'), device: v('device'), permission: v('perm'),
+      fileCount: items.length
+    };
+    var id, li0 = step('Saving your details …');
+    run('startSubmission', meta).then(function (r) {
+      id = r.id; li0.textContent = 'Details saved'; li0.className = 'ok';
+      var chain = Promise.resolve();
+      items.forEach(function (it, i) {
+        chain = chain.then(function () {
+          var li = step('Uploading image ' + (i + 1) + ' of ' + items.length + ' …');
+          return toBlob(it).then(function (b) { return b64(b).then(function (s) { return run('addFile', id, i + 1, it.kind === 'video' ? it.mime : 'image/jpeg', s, it.role, it.caption); }); })
+            .then(function () { li.textContent = 'Image ' + (i + 1) + ' uploaded'; li.className = 'ok'; });
+        });
+      });
+      return chain;
+    }).then(function () { return run('finishSubmission', id); })
+    .then(function (r) {
+      $('refid').textContent = r.id; $('sendcard').hidden = true; $('donecard').hidden = false; $('donecard').focus();
+    }).catch(function (e) {
+      btn.disabled = false; showMsg(e.message + ' Your form is still here. Please try again, or contact the RWL team if it keeps failing.');
+    });
+  });
+  $('again').addEventListener('click', function () { location.reload(); });
+
+  renderPreview();
+})();
+</script>
+</body>
+</html>
