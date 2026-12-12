@@ -546,7 +546,7 @@ details.more summary small{font-weight:400;color:var(--muted);margin-left:8px}
       return chain;
     }).then(function () { return run('finishSubmission', id); })
     .then(function (r) {
-      $('refid').textContent = r.id; $('sendcard').hidden = true; $('donecard').hidden = false; $('donecard').focus();
+      $('refid').textContent = r.id; $('sendcard').hidden = true; $('donecard').hidden = false; $('donecard').focus(); try { window.goatcounter && window.goatcounter.count({ path: 'upload-sent', title: 'Upload sent', event: true }); } catch (e) {}
     }).catch(function (e) {
       btn.disabled = false; showMsg(e.message + ' Your form is still here. Please try again, or contact the RWL team if it keeps failing.');
     });
@@ -556,5 +556,6 @@ details.more summary small{font-weight:400;color:var(--muted);margin-left:8px}
   renderPreview();
 })();
 </script>
+<script data-goatcounter="https://resuswithless.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

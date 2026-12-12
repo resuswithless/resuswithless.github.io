@@ -177,7 +177,7 @@ h2{font-size:clamp(1.6rem,6vw,2.1rem);font-weight:800;margin-bottom:12px}
         <li>Your name or institution on each image you contributed</li>
         <li>A mention on the Instagram page when your images go live</li>
       </ul>
-      <a class="btn" href="https://resuswithless.github.io/upload.html" target="_blank" rel="noopener" data-role="images">Upload images</a>
+      <a class="btn" href="https://resuswithless.github.io/upload.html" target="_blank" rel="noopener" data-role="images" data-goatcounter-click="card-upload" data-goatcounter-title="Card: Upload images">Upload images</a>
     </article>
 
     <article class="way missing">
@@ -407,6 +407,7 @@ h2{font-size:clamp(1.6rem,6vw,2.1rem);font-weight:800;margin-bottom:12px}
     btns.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.role===r))});
     msg.value=T[r];status.textContent='';
     var u=formFor(r);
+    formBtn.setAttribute('data-goatcounter-click','button-'+r);formBtn.setAttribute('data-goatcounter-title','Button: '+r);
     formBtn.textContent=(r==='images')?'Upload your images':'Open the form';
     if(u){formBtn.href=u;formBtn.hidden=false}else{formBtn.hidden=true}
   }
@@ -420,5 +421,6 @@ h2{font-size:clamp(1.6rem,6vw,2.1rem);font-weight:800;margin-bottom:12px}
   pick('images');
 })();
 </script>
+<script data-goatcounter="https://resuswithless.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
